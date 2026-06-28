@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    columns:
+      - name: account_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_contacts
+    columns:
+      - name: contact_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_events
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_leads
+    columns:
+      - name: lead_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_opportunities
+    columns:
+      - name: opportunity_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_order_items
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_tasks
+    columns:
+      - name: task_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_users
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null

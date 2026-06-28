@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: calendar
+    description: Shared calendar for report-wide date slicers and period comparisons.
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+  - name: customers
+    description: One row per customer account with stable customer and contact attributes.
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+  - name: orders
+    description: One row per order for revenue, customer, owner, and order trend analysis.
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: order_date
+        tests: [not_null]
+  - name: order_items
+    description: One row per order item for dated product, quantity, price, and discount analysis.
+    columns:
+      - name: order_item_id
+        tests: [not_null, unique]
+      - name: order_date
+        tests: [not_null]
+  - name: leads
+    description: One row per lead for dated source, owner, status, and conversion analysis.
+    columns:
+      - name: lead_id
+        tests: [not_null, unique]
+      - name: lead_created_date
+        tests: [not_null]
+  - name: opportunities
+    description: One row per opportunity for dated pipeline, stage, win, and loss analysis.
+    columns:
+      - name: opportunity_id
+        tests: [not_null, unique]
+      - name: opportunity_created_date
+        tests: [not_null]
+  - name: customer_activities
+    description: One row per task or event for dated customer-care and employee activity analysis.
+    columns:
+      - name: activity_id
+        tests: [not_null]
+      - name: activity_key
+        tests: [not_null, unique]
+      - name: activity_date
+        tests: [not_null]

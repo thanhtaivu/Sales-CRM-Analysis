@@ -1,0 +1,11 @@
+sales_crm:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('BQ_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_DATASET', 'sales_crm_dev') }}"
+      threads: 4
+      keyfile: /app/secrets/bq_key.json
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"

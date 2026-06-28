@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: crm_raw
+    schema: "{{ env_var('BQ_DATASET', 'sales_crm_dev') }}"
+    tables:
+      - name: account
+      - name: contact
+      - name: event
+      - name: lead
+      - name: opportunity
+      - name: order
+      - name: order_items
+      - name: tasks
+      - name: user

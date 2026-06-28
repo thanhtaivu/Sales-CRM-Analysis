@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: sales-crm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-salescrm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salescrm}
+      POSTGRES_DB: ${POSTGRES_DB:-sales_crm}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-salescrm} -d ${POSTGRES_DB:-sales_crm}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  loader:
+    build:
+      context: .
+      dockerfile: docker/python/Dockerfile
+    container_name: sales-crm-loader
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-salescrm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salescrm}
+      POSTGRES_DB: ${POSTGRES_DB:-sales_crm}
+      POSTGRES_PORT: 5432
+      POSTGRES_HOST: postgres
+    volumes:
+      - ./:/app
+    command: ["python", "-m", "ingestion.load_csv_to_postgres"]
+
+  adminer:
+    image: adminer:4
+    container_name: sales-crm-adminer
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${ADMINER_PORT:-8080}:8080"
+
+volumes:
+  postgres_data:
