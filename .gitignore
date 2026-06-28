@@ -30,4 +30,4 @@ logs/
 
 outputs/
 
-docs/Project_Report.docx
+docs/*.docx
